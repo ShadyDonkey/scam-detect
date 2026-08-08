@@ -9,7 +9,12 @@ import (
 )
 
 type Config struct {
-	Discord DiscordConfig `toml:"discord"`
+	Database DatabaseConfig `toml:"database"`
+	Discord  DiscordConfig  `toml:"discord"`
+}
+
+type DatabaseConfig struct {
+	Path string `toml:"path"`
 }
 
 type DiscordConfig struct {
@@ -17,7 +22,11 @@ type DiscordConfig struct {
 }
 
 func defaults() *Config {
-	return &Config{}
+	return &Config{
+		Database: DatabaseConfig{
+			Path: "data/scam-detect.db",
+		},
+	}
 }
 
 func (c *Config) Validate() error {

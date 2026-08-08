@@ -28,5 +28,8 @@ This means: if you modify this code and run a public-facing version of it (inclu
 Attributions in the bot's source code and documentation must be preserved.
 
 ## Contributing
-
-TODO
+### Pre-Requisites
+```sh
+go install github.com/pressly/goose/v3/cmd/goose@latest
+go install github.com/sqlc-dev/sqlc/cmd/sqlc@latest
+```
