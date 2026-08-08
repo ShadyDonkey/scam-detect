@@ -67,9 +67,10 @@ func New(ctx context.Context, cfg config.DiscordConfig) (*Bot, error) {
 }
 
 func (b *Bot) Open(ctx context.Context) error {
-	if err := handler.SyncCommands(b.client, commands, []snowflake.ID{b.guildID}); err != nil {
-		return fmt.Errorf("bot: failed to sync commands: %w", err)
-	}
+	// TODO: only do this if needed
+	// if err := handler.SyncCommands(b.client, commands, []snowflake.ID{b.guildID}); err != nil {
+	// 	return fmt.Errorf("bot: failed to sync commands: %w", err)
+	// }
 
 	if err := b.client.OpenGateway(ctx); err != nil {
 		return fmt.Errorf("bot: failed to open gateway: %w", err)
