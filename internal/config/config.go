@@ -18,7 +18,8 @@ type DatabaseConfig struct {
 }
 
 type DiscordConfig struct {
-	Token string `toml:"token"`
+	Token   string `toml:"token"`
+	GuildID string `toml:"guild_id"`
 }
 
 func defaults() *Config {
@@ -32,6 +33,10 @@ func defaults() *Config {
 func (c *Config) Validate() error {
 	if c.Discord.Token == "" {
 		return fmt.Errorf("discord token is required")
+	}
+
+	if c.Discord.GuildID == "" {
+		return fmt.Errorf("discord guild id is required")
 	}
 
 	return nil
