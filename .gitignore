@@ -5,6 +5,7 @@
 *.dylib
 *.test
 *.out
+config.toml
 go.work
 go.work.sum
 bin/
@@ -13,3 +14,4 @@ dist/
 out/
 .DS_Store
 data/
+scratch
