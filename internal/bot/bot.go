@@ -80,6 +80,8 @@ func (b *Bot) Open(ctx context.Context) error {
 	return nil
 }
 
-func (b *Bot) Close(ctx context.Context) {
+func (b *Bot) Close(ctx context.Context) error {
 	b.client.Close(ctx)
+
+	return nil
 }

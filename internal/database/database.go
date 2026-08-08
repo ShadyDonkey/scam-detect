@@ -55,10 +55,12 @@ func New(ctx context.Context, cfg config.DatabaseConfig) (*Database, error) {
 	}, nil
 }
 
-func (db *Database) Close(ctx context.Context) {
+func (db *Database) Close(ctx context.Context) error {
 	if err := db.db.Close(); err != nil {
-		slog.ErrorContext(ctx, "failed to close database connection", "err", err)
+		return err
 	}
+
+	return nil
 }
 
 func runMigrations(ctx context.Context, db *sql.DB) error {
