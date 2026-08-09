@@ -26,10 +26,60 @@ func (b *Bot) onMessageCreate(e *events.MessageCreate) {
 		return
 	}
 
-	slog.InfoContext(b.ctx, fmt.Sprintf("%s : %s", e.Message.Author.Username, e.Message.Content))
+	/*
+		TODO List:
+		- attachments
+		- embeds
+		- forwards
+	*/
+
+	for _, att := range e.Message.Attachments {
+		if !isImageAttachment(att) {
+			continue
+		}
+
+		result, err := hashAttachment(b.ctx, att)
+		if err != nil {
+			slog.ErrorContext(
+				b.ctx, "bot: failed to hash attachment",
+				slog.String("filename", att.Filename),
+				slog.String("channel_id", e.ChannelID.String()),
+				slog.Any("err", err),
+			)
+
+			continue
+		}
+
+		if result.Quality < pdq.DefaultQualityThreshold {
+			slog.DebugContext(
+				b.ctx, "bot: skipping low-quality attachment hash",
+				slog.String("filename", att.Filename),
+				slog.Int("quality", result.Quality),
+			)
+
+			continue
+		}
+
+		match, ok := b.detector.Match(result.Hash)
+		if !ok {
+			continue
+		}
+
+		// TODO: this.
+		slog.WarnContext(
+			b.ctx, "bot: scam image match",
+			slog.String("filename", att.Filename),
+			slog.String("channel_id", e.ChannelID.String()),
+			slog.String("message_id", e.MessageID.String()),
+			slog.String("author_id", e.Message.Author.ID.String()),
+			slog.Int("distance", match.Distance),
+			slog.String("matched_hash", match.Hash.String()),
+		)
+	}
+
 }
 
-func hashAttachment(ctx context.Context, att discord.Attachment) (*pdq.Hash256, error) {
+func hashAttachment(ctx context.Context, att discord.Attachment) (*pdq.Result, error) {
 	fetchCtx, cancel := context.WithTimeout(ctx, attachmentFetchTimeout)
 	defer cancel()
 
@@ -65,7 +115,7 @@ func hashAttachment(ctx context.Context, att discord.Attachment) (*pdq.Hash256, 
 		return nil, fmt.Errorf("failed to hash attachment: %w", err)
 	}
 
-	return &result.Hash, nil
+	return &result, nil
 }
 
 func isImageAttachment(att discord.Attachment) bool {
