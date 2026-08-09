@@ -1,2 +1,2 @@
--- name: Test :one
-SELECT '1'
+-- name: GetHashes :many
+SELECT hash FROM hashes;

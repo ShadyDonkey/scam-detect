@@ -7,6 +7,7 @@ import (
 	"os"
 
 	"github.com/ShadyDonkey/scam-detect/internal/config"
+	"github.com/ShadyDonkey/scam-detect/internal/detector"
 	"github.com/disgoorg/disgo"
 	"github.com/disgoorg/disgo/bot"
 	"github.com/disgoorg/disgo/gateway"
@@ -15,12 +16,13 @@ import (
 )
 
 type Bot struct {
-	ctx     context.Context
-	client  *bot.Client
-	guildID snowflake.ID
+	ctx      context.Context
+	client   *bot.Client
+	guildID  snowflake.ID
+	detector *detector.Detector
 }
 
-func New(ctx context.Context, cfg config.DiscordConfig) (*Bot, error) {
+func New(ctx context.Context, detector *detector.Detector, cfg config.DiscordConfig) (*Bot, error) {
 	guildID, err := snowflake.Parse(cfg.GuildID)
 	if err != nil {
 		return nil, fmt.Errorf("bot: failed to parse guild ID: %w", err)
@@ -30,8 +32,9 @@ func New(ctx context.Context, cfg config.DiscordConfig) (*Bot, error) {
 	registerCommands(ctx, mux)
 
 	b := &Bot{
-		ctx:     ctx,
-		guildID: guildID,
+		ctx:      ctx,
+		guildID:  guildID,
+		detector: detector,
 	}
 
 	client, err := disgo.New(

@@ -9,13 +9,29 @@ import (
 	"context"
 )
 
-const test = `-- name: Test :one
-SELECT '1'
+const getHashes = `-- name: GetHashes :many
+SELECT hash FROM hashes
 `
 
-func (q *Queries) Test(ctx context.Context) (string, error) {
-	row := q.db.QueryRowContext(ctx, test)
-	var column_1 string
-	err := row.Scan(&column_1)
-	return column_1, err
+func (q *Queries) GetHashes(ctx context.Context) ([][]byte, error) {
+	rows, err := q.db.QueryContext(ctx, getHashes)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var items [][]byte
+	for rows.Next() {
+		var hash []byte
+		if err := rows.Scan(&hash); err != nil {
+			return nil, err
+		}
+		items = append(items, hash)
+	}
+	if err := rows.Close(); err != nil {
+		return nil, err
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
 }

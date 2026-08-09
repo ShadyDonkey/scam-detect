@@ -10,9 +10,11 @@ import (
 	"syscall"
 	"time"
 
+	"github.com/MatthewSH/pdq"
 	"github.com/ShadyDonkey/scam-detect/internal/bot"
 	"github.com/ShadyDonkey/scam-detect/internal/config"
 	"github.com/ShadyDonkey/scam-detect/internal/database"
+	"github.com/ShadyDonkey/scam-detect/internal/detector"
 )
 
 const shutdownTimeout = 10 * time.Second
@@ -53,7 +55,19 @@ func run() error {
 	}
 	defer closeWithTimeout("database", db.Close)
 
-	b, err := bot.New(ctx, cfg.Discord)
+	// TODO: make threshold configurable
+	det := detector.New(
+		100, func(ctx context.Context) ([]pdq.Hash256, error) {
+			return getHashes(ctx, db)
+		},
+	)
+
+	if err = det.Reload(ctx); err != nil {
+		return fmt.Errorf("detector: initial reload: %w", err)
+	}
+	slog.InfoContext(ctx, "Detector loaded")
+
+	b, err := bot.New(ctx, det, cfg.Discord)
 	if err != nil {
 		slog.ErrorContext(ctx, "Failed to create bot", "error", err)
 		os.Exit(1)
@@ -79,4 +93,27 @@ func closeWithTimeout(name string, close func(ctx context.Context) error) {
 	if err := close(ctx); err != nil {
 		slog.Error("error during shutdown", slog.String("component", name), slog.Any("err", err))
 	}
+}
+
+func getHashes(ctx context.Context, db *database.Database) ([]pdq.Hash256, error) {
+	hashes, err := db.Queries.GetHashes(ctx)
+	if err != nil {
+		return nil, fmt.Errorf("get hashes: %w", err)
+	}
+
+	var pdqHashes []pdq.Hash256
+
+	for _, hash := range hashes {
+		if len(hash) != 256 {
+			slog.WarnContext(ctx, "Invalid hash length", "hash", hash)
+			continue
+		}
+
+		var h pdq.Hash256
+		copy(h[:], hash)
+
+		pdqHashes = append(pdqHashes, h)
+	}
+
+	return pdqHashes, nil
 }

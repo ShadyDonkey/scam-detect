@@ -17,7 +17,7 @@ import (
 
 type Database struct {
 	db      *sql.DB
-	queries *sqlc.Queries
+	Queries *sqlc.Queries
 }
 
 //go:embed migrations/*.sql
@@ -51,7 +51,7 @@ func New(ctx context.Context, cfg config.DatabaseConfig) (*Database, error) {
 
 	return &Database{
 		db:      conn,
-		queries: sqlc.New(conn),
+		Queries: sqlc.New(conn),
 	}, nil
 }
 
