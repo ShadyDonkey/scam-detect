@@ -3,3 +3,15 @@
 //   sqlc v1.31.1
 
 package sqlc
+
+import (
+	"time"
+)
+
+type Hash struct {
+	ID        int64
+	Hash      []byte
+	Note      *string
+	CreatedBy string
+	CreatedAt time.Time
+}
