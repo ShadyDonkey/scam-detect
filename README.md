@@ -1,6 +1,8 @@
 # Scam Detect for Discord
 
-[![License: AGPL v3](https://img.shields.io/badge/License-AGPL%20v3-blue.svg)](./LICENSE)
+[![Release](https://img.shields.io/github/v/release/ShadyDonkey/scam-detect)](https://github.com/ShadyDonkey/scam-detect/releases)
+[![License](https://img.shields.io/github/license/ShadyDonkey/scam-detect)](./LICENSE)
+[![Website](https://img.shields.io/badge/website-scamdetect.dev-f0a83c)](https://scamdetect.dev)
 
 **[scamdetect.dev](https://scamdetect.dev)** · [Documentation](https://scamdetect.dev/docs) · [Releases](https://github.com/ShadyDonkey/scam-detect/releases)
 
@@ -21,7 +23,7 @@ TODO
 
 ## License
 
-AGPL-3.0-only. See [LICENSE](./LICENSE) for details.
+AGPL-3.0-or-later. See [LICENSE](./LICENSE) for details.
 
 This means: if you modify this code and run a public-facing version of it (including as a hosted service for others), you must make your modified source available under the same license unless prior arrangements are made. Private, unmodified, or personal use has no such obligation.
 
