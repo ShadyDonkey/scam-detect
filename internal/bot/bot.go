@@ -29,6 +29,7 @@ func New(ctx context.Context, detector *detector.Detector, cfg config.DiscordCon
 	}
 
 	mux := handler.New()
+	mux.DefaultContext(ctx)
 	registerCommands(ctx, mux)
 
 	b := &Bot{

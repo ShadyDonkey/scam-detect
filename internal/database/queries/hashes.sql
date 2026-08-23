@@ -1,2 +1,2 @@
 -- name: GetHashes :many
-SELECT hash FROM hashes;
+SELECT hash FROM hash;

@@ -13,6 +13,12 @@ var commands = []discord.ApplicationCommandCreate{
 		Name:        "ping",
 		Description: "Pong!",
 	},
+	discord.SlashCommandCreate{
+		Name:                     "admin",
+		Description:              "Admin commands",
+		DefaultMemberPermissions: ,
+		Options:                  nil,
+	},
 }
 
 func registerCommands(ctx context.Context, mux *handler.Mux) {
