@@ -22,7 +22,7 @@ const attachmentFetchTimeout = 10 * time.Second
 const attachmentMaxBytes = 10 << 20
 
 func (b *Bot) onMessageCreate(e *events.MessageCreate) {
-	if e.Message.Author.Bot {
+	if e.Message.Author.ID == e.Client().ApplicationID {
 		return
 	}
 
