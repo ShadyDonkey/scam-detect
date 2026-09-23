@@ -119,6 +119,10 @@ func hashAttachment(ctx context.Context, att discord.Attachment) (*pdq.Result, e
 }
 
 func isImageAttachment(att discord.Attachment) bool {
+	if att.ContentType == nil {
+		return false
+	}
+
 	ct := *att.ContentType
 
 	return ct != "" && (ct == "image/png" || ct == "image/jpeg" || ct == "image/webp")

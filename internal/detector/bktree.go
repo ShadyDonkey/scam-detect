@@ -103,7 +103,7 @@ func (t *bkTree) nearest(target pdq.Hash256, threshold int) (nearest *MatchResul
 	visit = func(n *node) {
 		d := n.hash.Distance(target)
 
-		if d <= threshold && d < nearest.Distance {
+		if d <= threshold && (!found || d < nearest.Distance) {
 			nearest = &MatchResult{
 				Hash:     n.hash,
 				Distance: d,
